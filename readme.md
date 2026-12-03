@@ -4,11 +4,11 @@
 
 ```mermaid
 
-flowchart LR
-s@{ shape: sm-circ, label: "start" }
-initT@{ shape: rect, label: "t = ''" }
-initX@{ shape: rect, label: "x = 5" }
-condX@{ shape: diam, label: "x > 0 ?" }
+    flowchart LR
+    s@{ shape: sm-circ, label: "start" }
+    initT@{ shape: rect, label: "t = ''" }
+    initX@{ shape: rect, label: "x = 5" }
+    condX@{ shape: diam, label: "x > 0 ?" }
 
     resetB@{ shape: rect, label: "b = t<br>y = 5" }
     condY@{ shape: diam, label: "y > 5 - x ?" }
@@ -37,7 +37,7 @@ condX@{ shape: diam, label: "x > 0 ?" }
 2.  PERSEGI
 
 ```mermaid
-flowchart TD
+    flowchart LR
     s@{ shape: sm-circ, label: "start" }
     initX@{ shape: rect, label: "x = 1" }
     condX@{ shape: diam, label: "x <= 5 ?" }
@@ -70,39 +70,39 @@ flowchart TD
 3.  CHECKBOX
 
 ```mermaid
-    flowchart TD
+    flowchart LR
     s@{ shape: sm-circ, label: "start" }
     initX@{ shape: rect, label: "x = 1" }
     condX@{ shape: diam, label: "x <= 5 ?" }
 
-        initBY@{ shape: rect, label: "b = ''<br>y = 1" }
-        condY@{ shape: diam, label: "y <= 5 ?" }
-        condIf@{ shape: diam, label: "x==1 || x==5 ||<br>y==1 || y==5 ||<br>x==y || y==6-x ?" }
+    initBY@{ shape: rect, label: "b = ''<br>y = 1" }
+    condY@{ shape: diam, label: "y <= 5 ?" }
+    condIf@{ shape: diam, label: "x==1 || x==5 ||<br>y==1 || y==5 ||<br>x==y || y==6-x ?" }
 
-        addStar@{ shape: rect, label: "b += '* '" }
-        addSpace@{ shape: rect, label: "b += '  '" }
-        incY@{ shape: rect, label: "y++" }
+    addStar@{ shape: rect, label: "b += '* '" }
+    addSpace@{ shape: rect, label: "b += '  '" }
+    incY@{ shape: rect, label: "y++" }
 
-        printB@{ shape: lean-r, label: "Cetak b" }
-        incX@{ shape: rect, label: "x++" }
-        e@{ shape: dbl-circ, label: "end" }
+    printB@{ shape: lean-r, label: "Cetak b" }
+    incX@{ shape: rect, label: "x++" }
+    e@{ shape: dbl-circ, label: "end" }
 
-        s --> initX --> condX
-        condX -- Tidak --> e
-        condX -- Ya --> initBY --> condY
+    s --> initX --> condX
+    condX -- Tidak --> e
+    condX -- Ya --> initBY --> condY
 
-        condY -- Ya --> condIf
-        condIf -- Ya --> addStar --> incY
-        condIf -- Tidak --> addSpace --> incY
-        incY --> condY
+    condY -- Ya --> condIf
+    condIf -- Ya --> addStar --> incY
+    condIf -- Tidak --> addSpace --> incY
+    incY --> condY
 
-        condY -- Tidak --> printB --> incX --> condX
+    condY -- Tidak --> printB --> incX --> condX
 ```
 
 4.  SEGITIGA TERBALIK
 
 ```mermaid
-flowchart TD
+    flowchart LR
     s@{ shape: sm-circ, label: "start" }
     initX@{ shape: rect, label: "x = 5" }
     condX@{ shape: diam, label: "x >= 1 ?" }
